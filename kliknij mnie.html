@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Czy zostaniesz moją Walentynką? 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fad0c4);
+    background-size: 300% 300%;
+    animation: gradientMove 8s ease infinite;
+    font-family: 'Comic Sans MS', cursive;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+}
+
+@keyframes gradientMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+h1 {
+    font-size: 3em;
+    color: white;
+    animation: pulse 2s infinite;
+    text-shadow: 0 0 20px #ff4d6d;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.sparkle {
+    background: linear-gradient(90deg, #fff, #ff4d6d, #fff);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% {background-position: -200%;}
+    100% {background-position: 200%;}
+}
+
+.buttons {
+    margin-top: 40px;
+}
+
+button {
+    font-size: 1.3em;
+    padding: 15px 35px;
+    margin: 15px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yes {
+    background: #ff4d6d;
+    color: white;
+    box-shadow: 0 0 20px #ff4d6d;
+}
+
+#yes:hover {
+    transform: scale(1.2);
+}
+
+#no {
+    background: white;
+    color: #ff4d6d;
+    position: absolute;
+}
+
+#message {
+    margin-top: 30px;
+    font-size: 2em;
+    color: white;
+    text-shadow: 0 0 10px #ff4d6d;
+}
+
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 24px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="sparkle">💖 Czy zostaniesz moją Walentynką? 💖</h1>
+
+<div class="buttons">
+    <button id="yes">TAK 💕</button>
+    <button id="no">NIE 😅</button>
+</div>
+
+<div id="message"></div>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const message = document.getElementById("message");
+
+yesBtn.addEventListener("click", () => {
+    message.innerHTML = "AAAAA 💘💘 Wiedziałam!!! Kocham Cię najmocniej 💞";
+    confetti();
+});
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// Lecące serduszka non stop
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}, 300);
+
+// Konfetti po kliknięciu TAK
+function confetti() {
+    for (let i = 0; i < 80; i++) {
+        const conf = document.createElement("div");
+        conf.classList.add("heart");
+        conf.innerHTML = "✨";
+        conf.style.left = Math.random() * window.innerWidth + "px";
+        conf.style.animationDuration = (Math.random() * 2 + 1) + "s";
+        document.body.appendChild(conf);
+
+        setTimeout(() => {
+            conf.remove();
+        }, 3000);
+    }
+}
+</script>
+
+</body>
+</html>
